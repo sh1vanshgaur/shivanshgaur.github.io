@@ -285,7 +285,9 @@ footer {
 }
 footer div {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 20px;
 }
 .atmosphere {
   position: fixed;
@@ -430,6 +432,17 @@ html:has(.motion-paused) {
   .pet {
     width: 140px;
     margin: 6px 0 0;
+  }
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  footer div {
+    justify-content: flex-start;
+  }
+  footer .email {
+    flex-basis: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
