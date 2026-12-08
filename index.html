@@ -1,25 +1,164 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Shivansh Gaur</title>
-    <style>
-        body {
-            text-align: center;
-            font-family: Arial, sans-serif;
-            margin-top: 50px;
-        }
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#120c09" />
+    <meta
+      name="description"
+      content="Shivansh Gaur builds software around AI and data. Projects in machine learning, agentic systems, and data engineering."
+    />
+    <title>Shivansh Gaur — Daily Grind</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/instrument.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" as="image" href="assets/film/order.webp" />
+    <link rel="stylesheet" href="site.css" />
+    <script>document.documentElement.classList.add("js")</script>
+    <script src="brew.js" defer></script>
+    <script src="studies.js" defer></script>
+  </head>
+  <body data-act="0">
+    <a class="skip" href="#roast">Skip to projects</a>
 
-        img {
-            width: 300px;
-            border-radius: 20px;
-        }
-    </style>
-</head>
-<body>
-    <h1>Hi, I'm Shivansh</h1>
+    <!-- Real footage in a plate beside the copy. It opens full-screen, settles into
+         its frame as the work begins, and opens out again at the end. -->
+    <canvas class="ambient" aria-hidden="true"></canvas>
+    <div class="plate-slot" aria-hidden="true"></div>
+    <div class="stage-backdrop" aria-hidden="true"></div>
+    <div class="stage" aria-hidden="true">
+      <div class="shot shot--order"><video muted playsinline preload="none" poster="assets/film/order.webp" data-src="assets/film/order"></video></div>
+      <div class="shot shot--roast"><video muted playsinline preload="none" poster="assets/film/roast.webp" data-src="assets/film/roast"></video></div>
+      <div class="shot shot--grind"><video muted playsinline preload="none" poster="assets/film/grind.webp" data-src="assets/film/grind"></video></div>
+      <div class="shot shot--extract"><video muted playsinline preload="none" poster="assets/film/extract-tall.webp" data-src="assets/film/extract-tall"></video></div>
+      <div class="shot shot--serve"><video muted playsinline preload="none" poster="assets/film/serve.webp" data-src="assets/film/serve"></video></div>
+      <div class="stage-shade"></div>
+    </div>
+    <div class="grain-wrap" aria-hidden="true"><div class="grain"></div></div>
 
-    <img src="FqaC2k0XwAMNrJj.jpg" alt="Cute cat">
+    <header class="site-header">
+      <a class="identity" href="#top">Shivansh Gaur</a>
+      <nav aria-label="Main">
+        <a href="#roast">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+    </header>
 
-    <p>Website coming soon.</p>
-</body>
+    <nav class="caption" aria-label="Chapters">
+      <p class="caption-row">
+        <span class="caption-title"><span id="caption-num">I.</span> <span id="caption-name">The order</span></span>
+        <span class="timecode" id="timecode">00:00:00</span>
+      </p>
+      <ol class="reel-track">
+        <li><a href="#top"><span class="sr-only">The order: introduction</span></a></li>
+        <li><a href="#roast"><span class="sr-only">The roast: Neural Cellular Automata</span></a></li>
+        <li><a href="#grind"><span class="sr-only">The grind: Delta Lake Benchmarks</span></a></li>
+        <li><a href="#extract"><span class="sr-only">The extraction: Agentic Bug Triage</span></a></li>
+        <li><a href="#about"><span class="sr-only">The first sip: about me</span></a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section id="top" class="chapter chapter--intro" aria-labelledby="intro-title">
+        <div class="chapter-inner">
+          <h1 id="intro-title" class="lines"><span class="line"><span>One portfolio,</span></span> <span class="line"><span><em>to go.</em></span></span></h1>
+          <p class="lede reveal">I’m Shivansh Gaur. I build software around AI and data.</p>
+          <a class="scroll-cue reveal" href="#roast"><span class="cue-line" aria-hidden="true"></span>Scroll</a>
+        </div>
+      </section>
+
+      <div id="work" aria-labelledby="work-title">
+        <h2 id="work-title" class="sr-only">Selected work</h2>
+
+        <section id="roast" class="chapter" aria-labelledby="nca-title">
+          <div class="chapter-inner">
+            <h3 class="chapter-title project-title lines" id="nca-title"><a href="https://github.com/sh1vanshgaur/NCA"><span class="line"><span>Growing Neural</span></span> <span class="line"><span>Cellular Automata</span></span></a></h3>
+            <article class="ticket reveal" aria-labelledby="nca-title">
+              <div class="ticket-paper">
+                <p class="ticket-head"><span>Order 01</span><span>Machine learning</span></p>
+                <figure class="study" data-study="cells">
+                  <canvas aria-hidden="true"></canvas>
+                  <figcaption><span data-readout>step 0000</span><span class="study-hint">Drag to erase</span></figcaption>
+                </figure>
+                <p class="ticket-desc">Cells that grow an image from a single pixel, and grow it back when part of it is erased.</p>
+                <p class="ticket-foot"><span>Python · PyTorch</span><a href="https://github.com/sh1vanshgaur/NCA" aria-label="Growing Neural Cellular Automata source on GitHub">Source ↗</a></p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="grind" class="chapter" aria-labelledby="delta-title">
+          <div class="chapter-inner">
+            <h3 class="chapter-title project-title lines" id="delta-title"><a href="https://github.com/sh1vanshgaur/delta-optimizations"><span class="line"><span>Delta Lake</span></span> <span class="line"><span>Benchmarks</span></span></a></h3>
+            <article class="ticket reveal" aria-labelledby="delta-title">
+              <div class="ticket-paper">
+                <p class="ticket-head"><span>Order 02</span><span>Data engineering</span></p>
+                <figure class="study" data-study="delta">
+                  <canvas aria-hidden="true"></canvas>
+                  <figcaption><span data-readout>small files</span><span class="study-hint">Illustration</span></figcaption>
+                </figure>
+                <p class="ticket-desc">A Spark notebook that measures how compaction, Z-Ordering, and Liquid Clustering change query times.</p>
+                <p class="ticket-foot"><span>PySpark · Delta Lake</span><a href="https://github.com/sh1vanshgaur/delta-optimizations" aria-label="Delta Lake Benchmarks source on GitHub">Source ↗</a></p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="extract" class="chapter" aria-labelledby="triage-title">
+          <div class="chapter-inner">
+            <h3 class="chapter-title project-title lines" id="triage-title"><a href="https://github.com/sh1vanshgaur/Agentic-Bug-Triage"><span class="line"><span>Agentic Bug</span></span> <span class="line"><span>Triage</span></span></a></h3>
+            <article class="ticket reveal" aria-labelledby="triage-title">
+              <div class="ticket-paper">
+                <p class="ticket-head"><span>Order 03</span><span>Agentic systems</span></p>
+                <figure class="study" data-study="triage">
+                  <canvas aria-hidden="true"></canvas>
+                  <figcaption><span data-readout>0 reports in</span><span class="study-hint">Illustration</span></figcaption>
+                </figure>
+                <p class="ticket-desc">Pulls bug reports from Jira, GitHub, and Bugzilla, flags duplicates, and ranks what to fix next. Built with a team of five.</p>
+                <p class="ticket-foot"><span>FastAPI · Kafka · React</span><a href="https://github.com/sh1vanshgaur/Agentic-Bug-Triage" aria-label="Agentic Bug Triage source on GitHub">Source ↗</a></p>
+              </div>
+            </article>
+            <a class="text-link reveal more-link" href="https://github.com/sh1vanshgaur?tab=repositories">All repositories</a>
+          </div>
+        </section>
+      </div>
+
+      <section id="about" class="chapter chapter--about" aria-labelledby="about-title">
+        <div class="chapter-inner">
+          <div class="about-head reveal">
+            <figure class="profile-print">
+              <a href="https://github.com/sh1vanshgaur" aria-label="Shivansh Gaur on GitHub">
+                <img src="assets/github-avatar.webp" width="420" height="420" alt="My GitHub avatar" loading="lazy" />
+                <span>@sh1vanshgaur</span>
+              </a>
+            </figure>
+            <h2 class="chapter-title lines" id="about-title"><span class="line"><span>I’m Shivansh.</span></span></h2>
+          </div>
+          <p class="profile-lead reveal">
+            I’m a Computer Science student at JECRC University, specializing in
+            AI and machine learning.
+          </p>
+          <p class="reveal">
+            Recently I trained cellular automata in PyTorch to regrow images,
+            worked on bug triage with a team of five, and made two small Firefox
+            extensions that show the time.
+          </p>
+          <a class="text-link reveal" href="https://github.com/sh1vanshgaur/firefox-taskbar-clock">See the Firefox clock</a>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="chapter chapter--contact" aria-labelledby="contact-title">
+      <div class="chapter-inner">
+        <h2 class="chapter-title lines" id="contact-title"><span class="line"><span>Talk over</span></span> <span class="line"><span>coffee?</span></span></h2>
+        <p class="social reveal">
+          I’m on <a href="https://www.linkedin.com/in/sh1vanshgaur/">LinkedIn</a> and
+          <a href="https://github.com/sh1vanshgaur">GitHub</a>.
+        </p>
+      </div>
+      <div class="footnote">
+        <span>Shivansh Gaur</span>
+        <span class="credits">Footage from <a href="https://mixkit.co">Mixkit</a></span>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+  </body>
 </html>
