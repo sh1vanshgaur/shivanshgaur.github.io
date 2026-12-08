@@ -1,7 +1,7 @@
 // Small live drawings on each order ticket, inked in the ticket's own palette.
 // Each runs only while it is on screen, and holds a finished frame for reduced motion.
 (() => {
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const paused = () => document.body.classList.contains("motion-paused");
   const INK = "#2b1f18",
     SOFT = "#7a6250",
     RUST = "#a2421d",
@@ -41,23 +41,25 @@
       canvas.height = Math.round(r.height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       api.resize?.();
+      if (paused()) api.settle?.();
       api.draw(0);
     }
     function frame(now) {
       raf = 0;
+      if (!s.visible || document.hidden || paused()) return;
       const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
       api.step(dt);
       api.draw(dt);
-      if (s.visible && !motion.matches && !document.hidden) raf = requestAnimationFrame(frame);
+      if (s.visible && !paused() && !document.hidden) raf = requestAnimationFrame(frame);
     }
     s.start = () => {
-      if (motion.matches) {
+      if (paused()) {
         api.settle?.();
         api.draw(0);
         return;
       }
-      if (!raf && s.visible) {
+      if (!raf && s.visible && !document.hidden) {
         last = 0;
         raf = requestAnimationFrame(frame);
       }
@@ -68,12 +70,12 @@
       s.start();
     }).observe(canvas);
     document.addEventListener("visibilitychange", s.start);
-    motion.addEventListener("change", s.start);
+    document.addEventListener("portfolio-motion", s.start);
     size();
   }
 
   // ---------------------------------------------------------------------------
-  // 1. Neural cellular automata: a bean grows from one seed cell, and regrows
+  // 1. Neural cellular automata: a heart grows from one seed cell, and regrows
   //    wherever it's erased. (A hand-written growth rule, drawn to look like
   //    the trained model's behaviour.)
   function cells(s) {
@@ -88,26 +90,22 @@
     const cx = COLS / 2,
       cy = ROWS / 2,
       seed = Math.round(cy) * COLS + Math.round(cx);
-    const rot = -0.5;
-    for (let y = 0; y < ROWS; y++)
+    for (let y = 0; y < ROWS; y++) {
       for (let x = 0; x < COLS; x++) {
-        const dx = x + 0.5 - cx,
-          dy = y + 0.5 - cy;
-        const u = dx * Math.cos(rot) - dy * Math.sin(rot),
-          v = dx * Math.sin(rot) + dy * Math.cos(rot);
-        const d = (u / 10.5) ** 2 + (v / 15.5) ** 2;
+        const u = (x - cx) / 12.4;
+        const v = (cy - y) / 11.2;
+        const boundary = (u*u + v*v - 1)**3 - u*u*v**3;
+        if (boundary > 0) continue;
         const i = y * COLS + x;
-        if (d > 1) continue;
         target[i] = 1;
-        const seam = Math.abs(u - 2.2 * Math.sin(v * 0.2)) < 0.9 && Math.abs(v) < 13;
-        const shade = clamp(0.25 + 0.6 * d + 0.25 * (random() - 0.5) - u * 0.02);
-        tone[i] = seam ? "#2a140b" : mixHex("#b5703f", "#4a2414", shade);
+        tone[i] = mixHex("#69988e", "#e9f6c7", clamp(.45 + .23*v - .14*u + .39*(random()-.5)));
       }
+    }
     let steps = 0,
       acc = 0,
       idle = 0,
       dragging = false;
-    alive[seed] = 1;
+    alive.set(target);
 
     function grow() {
       steps++;
@@ -153,6 +151,12 @@
       s.start();
     });
     s.canvas.addEventListener("pointermove", (e) => dragging && erase(...toCell(e), 4.2));
+    s.canvas.addEventListener("keydown", (e) => {
+      if (e.code !== "Space" && e.key !== "Enter") return;
+      e.preventDefault();
+      erase(cx + 3, cy + 1, 4.2);
+      s.start();
+    });
     const stop = () => (dragging = false);
     s.canvas.addEventListener("pointerup", stop);
     s.canvas.addEventListener("pointercancel", stop);
@@ -183,7 +187,7 @@
         const cw = w / COLS,
           ch = h / ROWS,
           gap = Math.max(0.6, cw * 0.12);
-        ctx.fillStyle = "#2b1f1812";
+        ctx.fillStyle = "#c2e3cd32";
         for (let y = 0; y < ROWS; y++)
           for (let x = 0; x < COLS; x++) ctx.fillRect(x * cw + cw / 2 - 0.5, y * ch + ch / 2 - 0.5, 1, 1);
         for (let i = 0; i < N; i++) {
@@ -376,6 +380,11 @@
       } else queue.push({ kind, count: 1, y: queue.length, appear: 0 });
       queue.sort((a, b) => b.count - a.count || a.kind - b.kind);
     }
+    // Open mid-shift, so the queue already has something in it.
+    for (let i = 0; i < 7; i++) arrive(pick());
+    queue.forEach((q, i) => ((q.y = i), (q.appear = 1)));
+    pulse = 0;
+    flash = null;
     function layout() {
       const { w, h } = s;
       return {
