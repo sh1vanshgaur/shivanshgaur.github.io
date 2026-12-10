@@ -153,17 +153,37 @@ h1 {
 }
 .controls {
   display: flex;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 8px 18px;
 }
 .controls button {
-  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--side-rule);
   padding: 4px 0;
   color: var(--side-muted);
   font: 0.76rem var(--mono);
   cursor: pointer;
+}
+.controls span {
+  border-bottom: 1px solid var(--side-rule);
+  padding-bottom: 2px;
+}
+.controls svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.controls button[aria-pressed="true"] .off,
+.controls button[aria-pressed="false"] .on {
+  display: none;
 }
 .controls button:hover {
   color: var(--side-hover);
@@ -482,11 +502,12 @@ html:has(.motion-paused) {
   .profile {
     position: relative;
     min-height: 0;
-    padding: 24px 6vw 92px;
+    padding: 24px 6vw 64px;
   }
+  /* Mooflii sits on the bottom edge of the header. */
   .cat {
-    bottom: 10px;
-    height: 80px;
+    bottom: 0;
+    height: 100px;
   }
   .profile-inner {
     max-width: 520px;
@@ -509,10 +530,34 @@ html:has(.motion-paused) {
     gap: 18px;
     margin-top: 20px;
   }
+  /* Icons only, tucked beside the handle. */
   .controls {
     position: absolute;
-    top: 24px;
-    right: 6vw;
+    top: 18px;
+    right: calc(6vw - 8px);
+    gap: 2px;
+  }
+  .controls button {
+    width: 36px;
+    height: 36px;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .controls button:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+  .controls svg {
+    width: 17px;
+    height: 17px;
+  }
+  .controls span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .atmosphere {
     width: 100%;
@@ -554,12 +599,6 @@ html:has(.motion-paused) {
   }
   footer .email {
     flex-basis: 100%;
-  }
-}
-@media (max-width: 380px) {
-  .controls {
-    position: static;
-    margin-top: 22px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
